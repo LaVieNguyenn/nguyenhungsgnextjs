@@ -1,26 +1,146 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Roboto", sans-serif;
+}
+
+[data-aos] {
+  transition-duration: 0.6s;
+  transition-timing-function: ease-in-out;
+}
+
+[data-aos].aos-init[data-aos="fade-up"] {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+}
+
+[data-aos].aos-init[data-aos="zoom-out"] {
+  opacity: 0;
+  transform: scale(1.06);
+}
+
+[data-aos].aos-animate {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.portfolio-filters li {
+  cursor: pointer;
+}
+
+.nav-tabs .nav-link {
+  border: 0;
+  background: transparent;
+  width: 100%;
+}
+
+.error-message.d-block,
+.sent-message.d-block {
+  display: block !important;
+}
+
+.projects .portfolio-content {
+  position: relative;
+  height: 300px;
+  overflow: hidden;
+}
+
+.projects .portfolio-content img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.projects .portfolio-content .portfolio-info {
+  inset: 0;
+}
+
+.about-img img,
+.card-bg img,
+.tab-content .img-fluid,
+.section .img-fluid {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.hero-carousel {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.hero-carousel .hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.7s ease-in-out;
+  pointer-events: none;
+}
+
+.hero-carousel .hero-slide::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-color: color-mix(in srgb, var(--background-color), transparent 30%);
+}
+
+.hero-carousel .hero-slide.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.hero-carousel .hero-slide img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-control {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 4;
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+
+.hero-control-prev {
+  left: 16px;
+}
+
+.hero-control-next {
+  right: 16px;
+}
+
+.logo-slider {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 130px;
+  display: flex;
+  align-items: center;
+}
+
+.logo-slider .logos {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  min-width: max-content;
+  gap: 30px;
+  white-space: nowrap;
+  animation: scroll 20s linear infinite;
+  will-change: transform;
+}
+
+.logo-slider .logos img {
+  width: 120px;
+  height: 100px;
+  object-fit: contain;
+  flex: 0 0 auto;
 }
