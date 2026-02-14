@@ -20,6 +20,7 @@ export function ContactForm() {
   const [formState, setFormState] = useState<FormState>(initialState);
   const [errorMessage, setErrorMessage] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const validate = () => {
     if (!formState.name.trim()) return "Vui lòng nhập tên.";
@@ -29,7 +30,7 @@ export function ContactForm() {
     return "";
   };
 
-  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const validationError = validate();
 
@@ -39,9 +40,33 @@ export function ContactForm() {
       return;
     }
 
+    setIsSubmitting(true);
     setErrorMessage("");
-    setSuccessMessage("Yêu cầu của bạn đã được ghi nhận. Cảm ơn bạn!");
-    setFormState(initialState);
+    setSuccessMessage("");
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formState),
+      });
+
+      const result = (await response.json()) as { ok: boolean; message: string };
+
+      if (!response.ok || !result.ok) {
+        setErrorMessage(result.message || "Không gửi được thông tin, vui lòng thử lại.");
+        return;
+      }
+
+      setSuccessMessage("Yêu cầu của bạn đã được ghi nhận. Cảm ơn bạn!");
+      setFormState(initialState);
+    } catch {
+      setErrorMessage("Không thể kết nối máy chủ, vui lòng thử lại.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -90,9 +115,12 @@ export function ContactForm() {
         </div>
 
         <div className="col-12 text-center">
+          {isSubmitting ? <div className="loading d-block">Đang gửi...</div> : null}
           {errorMessage ? <div className="error-message d-block">{errorMessage}</div> : null}
           {successMessage ? <div className="sent-message d-block">{successMessage}</div> : null}
-          <button type="submit">Đăng ký</button>
+          <button type="submit" disabled={isSubmitting}>
+            {isSubmitting ? "Đang xử lý..." : "Đăng ký"}
+          </button>
         </div>
       </div>
     </form>

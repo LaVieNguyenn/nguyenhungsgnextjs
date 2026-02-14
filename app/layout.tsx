@@ -10,8 +10,9 @@ export const metadata: Metadata = {
   title: "Nguyễn Hùng SG Construction",
   description: "Xây dựng niềm tin, dựng xây tương lai",
   icons: {
-    icon: "/assets/img/favicon.png",
-    apple: "/assets/img/apple-touch-icon.png",
+    icon: "/assets/img/logo.png",
+    shortcut: "/assets/img/logo.png",
+    apple: "/assets/img/logo.png",
   },
 };
 

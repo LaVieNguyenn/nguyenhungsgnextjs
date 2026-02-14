@@ -1,5 +1,65 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Google Sheet Contact Setup
+
+Để form liên hệ đẩy dữ liệu vào Google Sheet (các cột: `TÊN`, `GMAIL`, `SỐ ĐIỆN THOẠI`, `THÔNG TIN THÊM`, `NGÀY ĐĂNG KÝ`), làm theo các bước sau.
+
+### 1) Tạo Apps Script trong Google Sheet
+
+Mở sheet của bạn: `https://docs.google.com/spreadsheets/d/1FyvUFzls1h-zVxpOszhirE8PtR8AFX2aloooWmoApQA/edit?gid=0#gid=0`
+
+- Chọn `Extensions` → `Apps Script`
+- Dán code sau vào `Code.gs`:
+
+```javascript
+function doPost(e) {
+	try {
+		var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+		var data = JSON.parse(e.postData.contents);
+
+		sheet.appendRow([
+			data.name || "",
+			data.email || "",
+			data.phone || "",
+			data.message || "",
+			data.submittedAt || new Date().toISOString(),
+		]);
+
+		return ContentService
+			.createTextOutput(JSON.stringify({ ok: true }))
+			.setMimeType(ContentService.MimeType.JSON);
+	} catch (error) {
+		return ContentService
+			.createTextOutput(JSON.stringify({ ok: false, message: String(error) }))
+			.setMimeType(ContentService.MimeType.JSON);
+	}
+}
+```
+
+### 2) Deploy Apps Script thành Web App
+
+- Bấm `Deploy` → `New deployment`
+- Type: `Web app`
+- Execute as: `Me`
+- Who has access: `Anyone`
+- Copy URL web app (dạng `https://script.google.com/macros/s/.../exec`)
+
+### 3) Cấu hình env trong Next.js
+
+Tạo file `.env.local` ở root project:
+
+```env
+GOOGLE_APPS_SCRIPT_URL=https://script.google.com/macros/s/REPLACE_WITH_YOUR_DEPLOYMENT_ID/exec
+```
+
+### 4) Chạy lại project
+
+```bash
+npm run dev
+```
+
+Form liên hệ hiện gửi qua API server `POST /api/contact`, sau đó backend đẩy sang Apps Script URL.
+
 ## Getting Started
 
 First, run the development server:
